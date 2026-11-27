@@ -1,0 +1,49 @@
+name: Access request
+description: Ask for access to a repository in the Data for AI organization
+title: "Access request: <repository>"
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Access follows need. Tell us what you want to do and we grant the narrowest access that lets you do it.
+        You don't need access to open issues or send pull requests to a public repository.
+  - type: input
+    id: who
+    attributes:
+      label: Who you are
+      description: Your name in the community, and how you take part (meetup volunteer, speaker, partner, ...). Do not post phone numbers, emails or other contact details here.
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: The repository you need access to
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want to do
+      description: The concrete task. For example, "archive the speaker decks from a past meetup".
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role you think you need
+      options:
+        - Read (private repositories)
+        - Triage
+        - Write
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: until
+    attributes:
+      label: Until when
+      description: A date, or "until the task is done"
+    validations:
+      required: true
